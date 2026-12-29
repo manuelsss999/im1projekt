@@ -22,7 +22,7 @@
                 <a href="legal.html">legal notice</a>
             </nav>
             <!-- Der Schalter benutzt ein Bild als Symbol. aria-pressed gibt an, ob der Dunkelmodus aktiv ist. -->
-            <div class="desktop-theme"><button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"><img src="img/dark-mode.png" alt="" width="152" height="61"></button></div>
+            <div class="desktop-theme"><button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"><img src="img/theme-button-dark.png" alt="" width="152" height="61"></button></div>
             <!-- Diese Schaltfläche öffnet auf kleinen Bildschirmen das mobile Menü. -->
             <button type="button" class="menu-open" aria-label="Open menu">
                 <img src="img/menu.svg" alt="">
@@ -33,10 +33,12 @@
     <dialog id="mobile-menu" class="mobile-menu" aria-label="Main navigation">
         <button type="button" class="menu-close" aria-label="Close menu">×</button>
         <a href="index.html" class="home-link" aria-label="Home"><img src="img/xo.png" alt="" width="54" height="41"></a>
-        <nav><a href="about.html" aria-current="page">about</a>
-                <a href="contact.html">contact</a>
-                <a href="legal.html">legal notice</a></nav>
-        <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"><img src="img/dark-mode.png" alt="" width="152" height="61"></button>
+        <nav>
+            <a href="about.html" aria-current="page">about</a>
+            <a href="contact.html">contact</a>
+            <a href="legal.html">legal notice</a>
+        </nav>
+        <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"><img src="img/theme-button-dark.png" alt="" width="152" height="61"></button>
     </dialog>
 
     <!-- inner-page liefert die gemeinsamen Abstände. about-page platziert Porträt, Titel und Text in einem Raster. -->

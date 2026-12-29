@@ -1,12 +1,15 @@
-/* Light and dark share the same typography and layout. */
+/* Hell und Dunkel verwenden dieselbe Typografie und dasselbe Layout. Nur die Farben wechseln. */
 /* Variablen wie --background und --ink bündeln Farbwerte. var(--ink) liest den aktuellen Wert aus. */
 :root {
     --background: #fff;
     --ink: #000;
     --blue: #1a00ff;
+    --blue-light: #a9a0ff;
     --pink: #ff335a;
     --display-font: "ITC Serif Gothic Black", "Arial Black", system-ui, sans-serif;
     --heading-font: Roboto, Arial, sans-serif;
+    /* 1 % der Fensterbreite, aber höchstens 15.12px. Das ist 1 % der maximalen Seitenbreite von 1512px. */
+    --unit: min(1vw, 15.12px);
     --gutter: clamp(1rem, 4.2vw, 4rem);
     color-scheme: light;
 }
@@ -15,7 +18,7 @@
 :root[data-theme="dark"] {
     --background: #1e1e23;
     --ink: #fff;
-    --blue: #a9a0ff;
+    --blue: var(--blue-light);
     color-scheme: dark;
 }
 
@@ -51,7 +54,7 @@ button { cursor: pointer; }
 .desktop-nav { display: flex; flex: 1; justify-content: space-evenly; font-size: clamp(1rem, 2.1vw, 2rem); }
 .desktop-nav a, .mobile-menu a { text-decoration: none; }
 /* Die Akzentfarbe markiert Links beim Überfahren mit der Maus und den Link zur aktuellen Seite. */
-.desktop-nav a:hover, .desktop-nav [aria-current="page"] { color: #8a7aff; }
+.desktop-nav a:hover, .desktop-nav [aria-current="page"] { color: var(--blue-light); }
 .theme-toggle, .light-toggle, .menu-open, .menu-close { padding: 0; border: 0; background: transparent; color: inherit; }
 .theme-toggle img { width: clamp(5rem, 10vw, 9.5rem); }
 .menu-open { display: none; }
@@ -73,11 +76,10 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 .site-footer img { width: clamp(4rem, 8.3vw, 7.875rem); }
 .site-footer p { width: 100%; border-top: 1px solid var(--pink); padding-top: 1.4rem; text-align: center; }
 
-/* container-type macht die Breite von .home zur Bezugsgröße für cqw in den untergeordneten Elementen. */
+/* Rahmen der Startseite. Die Größen darin rechnen mit --unit und wachsen so mit der Fensterbreite mit. */
 .home {
     position: relative;
     isolation: isolate;
-    container-type: inline-size;
     max-width: 1512px;
     margin: auto;
     overflow: clip;
@@ -88,39 +90,39 @@ body:has(.mobile-menu[open]) { overflow: hidden; }
 /* z-index: -1 setzt die Grafikebene hinter den Text innerhalb des durch isolation abgegrenzten Bereichs. */
 .band-art { z-index: -1; }
 .band-art img, .light-art img { position: absolute; max-width: none; }
-.band-main { width: 95.83%; left: 6.08%; top: -2cqw; }
+.band-main { width: 95.83%; left: 6.08%; top: calc(var(--unit) * -2); }
 .blue-glow { width: 153%; opacity: .15; }
-.glow-one { left: -20.44%; top: -16.6cqw; }
-.glow-two { left: -14%; top: -27.6cqw; }
+.blue-one { left: -20.44%; top: calc(var(--unit) * -16.6); }
+.blue-two { left: -14%; top: calc(var(--unit) * -27.6); }
 
 .hero {
     position: relative;
-    min-height: 63.4cqw;
-    padding: 3.4cqw 4.2% 0;
+    min-height: calc(var(--unit) * 63.4);
+    padding: calc(var(--unit) * 3.4) 4.2% 0;
     font-family: var(--display-font);
     font-weight: 950;
     line-height: 1.1;
 }
 
 /* Diese Regel formatiert THE WEEKND. Die Regel .hero h1 darunter formatiert den darunterliegenden Tourtitel. */
-.artist { font-size: 8.47cqw; letter-spacing: -.045em; }
-.hero h1 { font-size: 6.35cqw; margin-top: 2.7cqw; font-weight: inherit; letter-spacing: -.035em; }
+.artist { font-size: calc(var(--unit) * 8.47); letter-spacing: -.045em; }
+.hero h1 { font-size: calc(var(--unit) * 6.35); margin-top: calc(var(--unit) * 2.7); font-weight: inherit; letter-spacing: -.035em; }
 /* Die Positionswerte setzen LIGHT UP WRISTBAND im Hero nach rechts. span erhält eine eigene Akzentfarbe. */
-.hero-caption { position: absolute; right: 3.5%; top: 40cqw; text-align: right; font-size: 5.29cqw; color: var(--blue); letter-spacing: -.04em; }
+.hero-caption { position: absolute; right: 3.5%; top: calc(var(--unit) * 40); text-align: right; font-size: calc(var(--unit) * 5.29); color: var(--blue); letter-spacing: -.04em; }
 .hero-caption span { color: var(--pink); }
 
 /* Das Raster gibt dem Text die linke und dem Bild die rechte Spalte. grid-template-areas zeichnet das Raster mit Namen nach. */
 .chapter {
     margin: 0 5% 0 35.4%;
-    min-height: 35cqw;
-    padding: 3.2cqw 0 1.8cqw;
+    min-height: calc(var(--unit) * 35);
+    padding: calc(var(--unit) * 3.2) 0 calc(var(--unit) * 1.8);
     border-bottom: 1px solid var(--pink);
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas: "label label" "title figure" "tag figure" "text figure";
     grid-template-rows: auto auto auto 1fr;
     column-gap: 5.4%;
-    row-gap: clamp(.6rem, 1.65cqw, 1.55rem);
+    row-gap: clamp(.6rem, calc(var(--unit) * 1.65), 1.55rem);
 }
 
 .chapter-label, figcaption {
@@ -139,33 +141,33 @@ h2 { color: var(--blue); font: 700 clamp(1.55rem, 2.78vw, 2.625rem)/1.1 var(--he
 figcaption { padding-top: 1.1rem; text-align: right; }
 .tagline { grid-area: tag; font: 400 clamp(.95rem, 1.26vw, 1.1875rem)/1.4 var(--heading-font); }
 .chapter-text { grid-area: text; }
-.chapter-text, .psychology-copy > p:last-child, .about-copy { line-height: 1.6; font-size: clamp(.9rem, 1.12vw, 1.0625rem); }
+.chapter-text, .light-text > p:last-child, .about-copy { line-height: 1.6; font-size: clamp(.9rem, 1.12vw, 1.0625rem); }
 
 /* Im letzten Abschnitt bleibt links Platz für das Armband. Der größere linke Innenabstand positioniert den Text rechts. */
-.psychology {
+.light-section {
     position: relative;
     isolation: isolate;
-    min-height: 40.2cqw;
-    padding: 4.6cqw 4.7% 5cqw 67.4%;
+    min-height: calc(var(--unit) * 40.2);
+    padding: calc(var(--unit) * 4.6) 4.7% calc(var(--unit) * 5) 67.4%;
 }
 
-.psychology-copy > * + * { margin-top: 1rem; }
-.psychology-copy .tagline { margin-top: 3.2cqw; }
+.light-text > * + * { margin-top: 1rem; }
+.light-text .tagline { margin-top: calc(var(--unit) * 3.2); }
 .light-art { z-index: -1; }
-.mobile-band, .mobile-glow { display: none; }
-/* Halo, leuchtendes Band und Strahlen starten transparent. Die opacity-Transition macht den Wechsel weich. */
-.light-halo { left: -10.8%; top: -19.2cqw; width: 84.66%; rotate: 9deg; opacity: 0; }
-.lit-band { left: 5.45%; top: 7.2cqw; width: 35.9%; rotate: 1.82deg; opacity: 0; }
-.light-rays { width: 132.1%; opacity: 0; }
-.rays-one { left: -43.4%; top: -37.4cqw; }
-.rays-two { left: -38.4%; top: -26cqw; }
-.light-halo, .lit-band, .light-rays { transition: opacity .18s ease; }
+.mobile-band-end, .mobile-band-main { display: none; }
+/* Herzen, leuchtendes Band und roter Schein starten transparent. Die opacity-Transition macht den Wechsel weich. */
+.hearts { left: -10.8%; top: calc(var(--unit) * -19.2); width: 84.66%; rotate: 9deg; opacity: 0; }
+.lit-band { left: 5.45%; top: calc(var(--unit) * 7.2); width: 35.9%; rotate: 1.82deg; opacity: 0; }
+.red-glow { width: 132.1%; opacity: 0; }
+.red-one { left: -43.4%; top: calc(var(--unit) * -37.4); }
+.red-two { left: -38.4%; top: calc(var(--unit) * -26); }
+.hearts, .lit-band, .red-glow { transition: opacity .18s ease; }
 /* Der Klick setzt is-lit. Diese Regeln machen die Lichtbilder sichtbar, ohne ihre Position zu ändern. */
-.psychology.is-lit .light-halo { opacity: .1; }
-.psychology.is-lit .lit-band { opacity: 1; }
-.psychology.is-lit .light-rays { opacity: .2; }
-.light-toggle { position: absolute; left: 35.4%; top: 1.2cqw; }
-.light-toggle img { width: clamp(3.5rem, 8.93cqw, 8.4375rem); }
+.light-section.is-lit .hearts { opacity: .1; }
+.light-section.is-lit .lit-band { opacity: 1; }
+.light-section.is-lit .red-glow { opacity: .2; }
+.light-toggle { position: absolute; left: 35.4%; top: calc(var(--unit) * 1.2); }
+.light-toggle img { width: clamp(3.5rem, calc(var(--unit) * 8.93), 8.4375rem); }
 
 .inner-page { max-width: 1512px; min-height: 50vh; margin: auto; padding: clamp(2.5rem, 5.8vw, 5.5rem) var(--gutter); }
 .inner-page h1 { font: 950 clamp(2.2rem, 5.3vw, 5rem)/1.13 var(--display-font); letter-spacing: -.035em; overflow-wrap: anywhere; }
@@ -212,19 +214,18 @@ figcaption { padding-top: 1.1rem; text-align: right; }
     .mobile-menu nav { display: grid; width: 10.3rem; margin: 3.5rem auto 4.8rem; }
     .mobile-menu nav a { padding: 1.9rem 0; }
     .mobile-menu nav a + a { border-top: 1px solid var(--pink); }
-    .mobile-menu nav [aria-current="page"] { color: #b5aaff; }
+    .mobile-menu nav [aria-current="page"] { color: var(--blue-light); }
     .mobile-menu .theme-toggle img { width: 4.3rem; }
 
     /* Die mobilen Proportionen orientieren sich an der Breite der Startseite. */
-    .band-art { height: 115cqw; overflow: clip; }
-    .band-main { width: 120%; left: -20%; top: 29cqw; }
-    .blue-glow { width: 153%; }
-    .glow-one { left: -26%; top: 21cqw; }
-    .glow-two { left: -20%; top: 10cqw; }
-    .hero { min-height: 118cqw; padding: 5cqw 2% 0; }
-    .artist { font-size: 12cqw; text-align: left; white-space: nowrap; }
-    .hero h1 { font-size: 9cqw; line-height: 1.3; margin-top: 5cqw; }
-    .hero-caption { top: 91cqw; font-size: 9cqw; line-height: 1.3; right: 4%; }
+    .band-art { height: calc(var(--unit) * 115); overflow: clip; }
+    .band-main { width: 120%; left: -20%; top: calc(var(--unit) * 29); }
+    .blue-one { left: -26%; top: calc(var(--unit) * 21); }
+    .blue-two { left: -20%; top: calc(var(--unit) * 10); }
+    .hero { min-height: calc(var(--unit) * 118); padding: calc(var(--unit) * 5) 2% 0; }
+    .artist { font-size: calc(var(--unit) * 12); text-align: left; white-space: nowrap; }
+    .hero h1 { font-size: calc(var(--unit) * 9); line-height: 1.3; margin-top: calc(var(--unit) * 5); }
+    .hero-caption { top: calc(var(--unit) * 91); font-size: calc(var(--unit) * 9); line-height: 1.3; right: 4%; }
     /* Auf kleinen Bildschirmen bekommt das Kapitel eine Spalte. Die benannten Bereiche bestimmen die Reihenfolge. */
     .chapter {
         margin: 0 5%;
@@ -236,33 +237,33 @@ figcaption { padding-top: 1.1rem; text-align: right; }
     }
     .chapter figure { margin: .5rem 0 1rem; }
     figcaption { padding-top: .45rem; }
-    .chapter-text, .psychology-copy > p:last-child { font-size: 1rem; }
+    .chapter-text, .light-text > p:last-child { font-size: 1rem; }
     /* Der Text bleibt rechts, während das Armband links bis zur Fußzeile reicht. */
-    .psychology { min-height: 148cqw; padding: 14cqw 5% 4rem 34.5%; }
-    .psychology-copy > * + * { margin-top: 3cqw; }
-    .psychology-copy h2 { font-size: clamp(1.125rem, 5.65cqw, 2.625rem); }
-    .psychology-copy .tagline { margin-top: 1.5cqw; }
-    .psychology-copy > p:last-child { margin-top: 5.5cqw; }
-    .psychology-copy .tagline, .psychology-copy > p:last-child {
-        font-size: clamp(.875rem, 4.2cqw, 1.0625rem);
+    .light-section { min-height: calc(var(--unit) * 148); padding: calc(var(--unit) * 14) 5% 4rem 34.5%; }
+    .light-text > * + * { margin-top: calc(var(--unit) * 3); }
+    .light-text h2 { font-size: clamp(1.125rem, calc(var(--unit) * 5.65), 2.625rem); }
+    .light-text .tagline { margin-top: calc(var(--unit) * 1.5); }
+    .light-text > p:last-child { margin-top: calc(var(--unit) * 5.5); }
+    .light-text .tagline, .light-text > p:last-child {
+        font-size: clamp(.875rem, calc(var(--unit) * 4.2), 1.0625rem);
     }
     .light-art { overflow: clip; }
-    .light-toggle { left: auto; top: auto; bottom: 2.3cqw; right: 3%; }
-    .light-toggle img { width: clamp(2.625rem, 13cqw, 5rem); }
+    .light-toggle { left: auto; top: auto; bottom: calc(var(--unit) * 2.3); right: 3%; }
+    .light-toggle img { width: clamp(2.625rem, calc(var(--unit) * 13), 5rem); }
     /* Nur das Bandende unter dem Gehäuse bleibt sichtbar. Der Rest der Ebene würde das Motiv doppeln. */
-    .mobile-band {
+    .mobile-band-end {
         display: block;
         width: 147%;
         left: -3.5%;
-        bottom: -.5cqw;
+        bottom: calc(var(--unit) * -.5);
         clip-path: polygon(17.4% 99.4%, 20.5% 99.1%, 25% 98.35%, 30.4% 97.3%, 34% 100%, 17.5% 100%);
     }
-    .mobile-glow { display: block; width: 149%; left: -3.5%; bottom: -7cqw; clip-path: inset(51% 0 0 0); }
-    .light-halo { left: -34%; top: 39%; width: 133%; }
-    .lit-band { left: -5%; top: auto; bottom: -2cqw; width: 57%; rotate: 0deg; }
-    .light-rays { width: 207.2%; }
-    .rays-one { left: -81%; top: 30%; }
-    .rays-two { left: -73%; top: 43%; }
+    .mobile-band-main { display: block; width: 149%; left: -3.5%; bottom: calc(var(--unit) * -7); clip-path: inset(51% 0 0 0); }
+    .hearts { left: -34%; top: 39%; width: 133%; }
+    .lit-band { left: -5%; top: auto; bottom: calc(var(--unit) * -2); width: 57%; rotate: 0deg; }
+    .red-glow { width: 207.2%; }
+    .red-one { left: -81%; top: 30%; }
+    .red-two { left: -73%; top: 43%; }
     .inner-page { padding: 2.5rem 5%; }
     .about-page { grid-template-columns: 1fr; grid-template-areas: "title" "portrait" "copy"; }
     .contact-page { grid-template-columns: 1fr; gap: 2rem; }

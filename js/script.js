@@ -1,4 +1,4 @@
-// The theme follows the visitor between pages.
+// Das Farbthema bleibt beim Wechsel zwischen den Seiten erhalten.
 // querySelectorAll sammelt beide Schalter derselben Klasse, einen im Header und einen im mobilen Menü.
 const themeButtons = document.querySelectorAll(".theme-toggle");
 // localStorage merkt sich das Farbthema beim Seitenwechsel und beim Neuladen.
@@ -14,7 +14,7 @@ function applyTheme() {
         // HTML-Attribute enthalten Text. String wandelt true oder false für Screenreader in den passenden Attributwert um.
         button.setAttribute("aria-pressed", String(darkMode));
         // Der Ausdruck vor dem Fragezeichen ist die Bedingung. Bei true gilt der erste Pfad, sonst der Pfad nach dem Doppelpunkt.
-        button.querySelector("img").src = darkMode ? "img/light-mode.png" : "img/dark-mode.png";
+        button.querySelector("img").src = darkMode ? "img/theme-button-light.png" : "img/theme-button-dark.png";
     }
 }
 
@@ -31,16 +31,16 @@ for (const button of themeButtons) {
     });
 }
 
-// The wristband light has its own state.
+// Das Licht am Armband ist unabhängig vom Farbthema.
 const lightButton = document.querySelector(".light-toggle");
 
 // ?. überspringt den Aufruf auf Unterseiten. Dort gibt es keinen Schalter für das Armbandlicht.
 lightButton?.addEventListener("click", () => {
     // closest findet den zugehörigen Abschnitt. toggle gibt zurück, ob das Licht jetzt an ist.
-    const lit = lightButton.closest(".psychology").classList.toggle("is-lit");
+    const lit = lightButton.closest(".light-section").classList.toggle("is-lit");
     // Aus dem neuen Lichtzustand folgen die Meldung für Screenreader und das passende Schalterbild.
     lightButton.setAttribute("aria-pressed", String(lit));
-    lightButton.querySelector("img").src = lit ? "img/light-on.png" : "img/light-off.png";
+    lightButton.querySelector("img").src = lit ? "img/wristband-switch-on.png" : "img/wristband-switch-off.png";
 });
 
 // Das mobile Menü ist ein HTML-Dialog.

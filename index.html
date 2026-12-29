@@ -23,7 +23,7 @@
                 <a href="legal.html">legal notice</a>
             </nav>
             <!-- Der Schalter benutzt ein Bild als Symbol. aria-pressed gibt an, ob der Dunkelmodus aktiv ist. -->
-            <div class="desktop-theme"><button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"><img src="img/dark-mode.png" alt="" width="152" height="61"></button></div>
+            <div class="desktop-theme"><button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"><img src="img/theme-button-dark.png" alt="" width="152" height="61"></button></div>
             <!-- Diese Schaltfläche öffnet auf kleinen Bildschirmen das mobile Menü. -->
             <button type="button" class="menu-open" aria-label="Open menu">
                 <img src="img/menu.svg" alt="">
@@ -35,18 +35,20 @@
     <dialog id="mobile-menu" class="mobile-menu" aria-label="Main navigation">
         <button type="button" class="menu-close" aria-label="Close menu">×</button>
         <a href="index.html" class="home-link" aria-label="Home"><img src="img/xo.png" alt="" width="54" height="41"></a>
-        <nav><a href="about.html">about</a>
-                <a href="contact.html">contact</a>
-                <a href="legal.html">legal notice</a></nav>
-        <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"><img src="img/dark-mode.png" alt="" width="152" height="61"></button>
+        <nav>
+            <a href="about.html">about</a>
+            <a href="contact.html">contact</a>
+            <a href="legal.html">legal notice</a>
+        </nav>
+        <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"><img src="img/theme-button-dark.png" alt="" width="152" height="61"></button>
     </dialog>
 
     <main class="home">
         <!-- Armband und Lichtschein sind getrennte Bilder. CSS legt sie übereinander. -->
         <div class="band-art" aria-hidden="true">
             <img class="band-main" src="img/wristband.png" alt="">
-            <img class="blue-glow glow-one" src="img/blue-glow.png" alt="">
-            <img class="blue-glow glow-two" src="img/blue-glow.png" alt="">
+            <img class="blue-glow blue-one" src="img/blue-glow.png" alt="">
+            <img class="blue-glow blue-two" src="img/blue-glow.png" alt="">
         </div>
 
         <!-- Der Hero ist der erste große Abschnitt. Er zeigt den Künstlernamen, den Tourtitel und den Schriftzug rechts. -->
@@ -94,18 +96,18 @@
         </section>
 
         <!-- In diesem Abschnitt lässt sich das Licht am Armband an- und ausschalten. -->
-        <section class="psychology" id="psychology">
+        <section class="light-section">
 
             <div class="light-art" aria-hidden="true">
-                <img class="mobile-band" src="img/wristband.png" alt="">
-                <img class="mobile-glow" src="img/mobile-glow.png" alt="">
-                <img class="light-halo" src="img/light-halo.png" alt="">
+                <img class="mobile-band-end" src="img/wristband.png" alt="">
+                <img class="mobile-band-main" src="img/wristband-mobile.png" alt="">
+                <img class="hearts" src="img/hearts.png" alt="">
                 <img class="lit-band" src="img/lit-wristband.png" alt="">
-                <img class="light-rays rays-one" src="img/light-rays.png" alt="">
-                <img class="light-rays rays-two" src="img/light-rays.png" alt="">
+                <img class="red-glow red-one" src="img/red-glow.png" alt="">
+                <img class="red-glow red-two" src="img/red-glow.png" alt="">
             </div>
 
-            <div class="psychology-copy">
+            <div class="light-text">
                 <p class="chapter-label">04  THE PSYCHOLOGY</p>
                 <h2>Emotionally Attached</h2>
                 <p class="tagline">It stopped glowing. The feeling didn’t.</p>
@@ -114,7 +116,7 @@
 
             <!-- Ein Klick setzt oder entfernt is-lit am Abschnitt. CSS blendet damit die Lichtbilder ein oder aus. -->
             <button class="light-toggle" type="button" aria-label="Wristband light" aria-pressed="false">
-                <img src="img/light-off.png" alt="" width="135" height="73">
+                <img src="img/wristband-switch-off.png" alt="" width="135" height="73">
             </button>
 
         </section>
