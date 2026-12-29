@@ -1,0 +1,271 @@
+/* Light and dark share the same typography and layout. */
+/* Variablen wie --background und --ink bündeln Farbwerte. var(--ink) liest den aktuellen Wert aus. */
+:root {
+    --background: #fff;
+    --ink: #000;
+    --blue: #1a00ff;
+    --pink: #ff335a;
+    --display-font: "ITC Serif Gothic Black", "Arial Black", system-ui, sans-serif;
+    --heading-font: Roboto, Arial, sans-serif;
+    --gutter: clamp(1rem, 4.2vw, 4rem);
+    color-scheme: light;
+}
+
+/* JavaScript setzt data-theme am HTML-Element. Im Dunkelmodus werden hier die Farbvariablen überschrieben. */
+:root[data-theme="dark"] {
+    --background: #1e1e23;
+    --ink: #fff;
+    --blue: #a9a0ff;
+    color-scheme: dark;
+}
+
+/* border-box rechnet Innenabstand und Rahmen in die angegebene Breite oder Höhe ein. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--ink); font-family: Arial, sans-serif; }
+h1, h2, p, figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+/* Die Kontur macht den Fokus sichtbar, etwa wenn man mit der Tabulatortaste navigiert. */
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
+
+.site-header {
+    color: white;
+    background: #111018 url("../img/header-texture.png") center / cover;
+}
+
+/* Flexbox ordnet Logo, Links und Schalter nebeneinander an. align-items zentriert sie in der Höhe. */
+.header-inner {
+    max-width: 1512px;
+    height: clamp(5rem, 9.2vw, 8.6875rem);
+    margin: auto;
+    padding: 0 var(--gutter);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* clamp(Minimum, bevorzugter Wert, Maximum) lässt Größen mitwachsen, hält sie aber innerhalb fester Grenzen. */
+.home-link img { width: clamp(4rem, 8.3vw, 7.875rem); }
+.desktop-nav { display: flex; flex: 1; justify-content: space-evenly; font-size: clamp(1rem, 2.1vw, 2rem); }
+.desktop-nav a, .mobile-menu a { text-decoration: none; }
+/* Die Akzentfarbe markiert Links beim Überfahren mit der Maus und den Link zur aktuellen Seite. */
+.desktop-nav a:hover, .desktop-nav [aria-current="page"] { color: #8a7aff; }
+.theme-toggle, .light-toggle, .menu-open, .menu-close { padding: 0; border: 0; background: transparent; color: inherit; }
+.theme-toggle img { width: clamp(5rem, 10vw, 9.5rem); }
+.menu-open { display: none; }
+.mobile-menu { border: 0; color: #fff; background: #393940; }
+/* Wenn der mobile Dialog das Attribut open hat, sperrt overflow: hidden das Scrollen der Seite dahinter. */
+body:has(.mobile-menu[open]) { overflow: hidden; }
+
+.site-footer {
+    min-height: clamp(12rem, 16.9vw, 15.9375rem);
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1rem;
+    padding: 1.25rem var(--gutter);
+    background: radial-gradient(ellipse, #00047b, #000 74%);
+    color: var(--pink);
+}
+
+.site-footer img { width: clamp(4rem, 8.3vw, 7.875rem); }
+.site-footer p { width: 100%; border-top: 1px solid var(--pink); padding-top: 1.4rem; text-align: center; }
+
+/* container-type macht die Breite von .home zur Bezugsgröße für cqw in den untergeordneten Elementen. */
+.home {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    max-width: 1512px;
+    margin: auto;
+    overflow: clip;
+}
+
+/* inset: 0 spannt die Grafikebene über ihren Bezugskasten. pointer-events lässt Klicks zu den Elementen darunter durch. */
+.band-art, .light-art { position: absolute; inset: 0; pointer-events: none; }
+/* z-index: -1 setzt die Grafikebene hinter den Text innerhalb des durch isolation abgegrenzten Bereichs. */
+.band-art { z-index: -1; }
+.band-art img, .light-art img { position: absolute; max-width: none; }
+.band-main { width: 95.83%; left: 6.08%; top: -2cqw; }
+.blue-glow { width: 153%; opacity: .15; }
+.glow-one { left: -20.44%; top: -16.6cqw; }
+.glow-two { left: -14%; top: -27.6cqw; }
+
+.hero {
+    position: relative;
+    min-height: 63.4cqw;
+    padding: 3.4cqw 4.2% 0;
+    font-family: var(--display-font);
+    font-weight: 950;
+    line-height: 1.1;
+}
+
+/* Diese Regel formatiert THE WEEKND. Die Regel .hero h1 darunter formatiert den darunterliegenden Tourtitel. */
+.artist { font-size: 8.47cqw; letter-spacing: -.045em; }
+.hero h1 { font-size: 6.35cqw; margin-top: 2.7cqw; font-weight: inherit; letter-spacing: -.035em; }
+/* Die Positionswerte setzen LIGHT UP WRISTBAND im Hero nach rechts. span erhält eine eigene Akzentfarbe. */
+.hero-caption { position: absolute; right: 3.5%; top: 40cqw; text-align: right; font-size: 5.29cqw; color: var(--blue); letter-spacing: -.04em; }
+.hero-caption span { color: var(--pink); }
+
+/* Das Raster gibt dem Text die linke und dem Bild die rechte Spalte. grid-template-areas zeichnet das Raster mit Namen nach. */
+.chapter {
+    margin: 0 5% 0 35.4%;
+    min-height: 35cqw;
+    padding: 3.2cqw 0 1.8cqw;
+    border-bottom: 1px solid var(--pink);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "label label" "title figure" "tag figure" "text figure";
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 5.4%;
+    row-gap: clamp(.6rem, 1.65cqw, 1.55rem);
+}
+
+.chapter-label, figcaption {
+    font-size: .75rem;
+    color: var(--pink);
+    letter-spacing: .045em;
+}
+
+/* grid-area weist jedem Element seinen benannten Platz im Kapitelraster zu. */
+.chapter-label { grid-area: label; }
+h2 { color: var(--blue); font: 700 clamp(1.55rem, 2.78vw, 2.625rem)/1.1 var(--heading-font); }
+.chapter h2 { grid-area: title; }
+.chapter figure { grid-area: figure; }
+/* aspect-ratio gibt der Bildfläche ein festes Verhältnis. object-fit: cover füllt sie und kann Bildränder zuschneiden. */
+.chapter figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+figcaption { padding-top: 1.1rem; text-align: right; }
+.tagline { grid-area: tag; font: 400 clamp(.95rem, 1.26vw, 1.1875rem)/1.4 var(--heading-font); }
+.chapter-text { grid-area: text; }
+.chapter-text, .psychology-copy > p:last-child, .about-copy { line-height: 1.6; font-size: clamp(.9rem, 1.12vw, 1.0625rem); }
+
+/* Im letzten Abschnitt bleibt links Platz für das Armband. Der größere linke Innenabstand positioniert den Text rechts. */
+.psychology {
+    position: relative;
+    isolation: isolate;
+    min-height: 40.2cqw;
+    padding: 4.6cqw 4.7% 5cqw 67.4%;
+}
+
+.psychology-copy > * + * { margin-top: 1rem; }
+.psychology-copy .tagline { margin-top: 3.2cqw; }
+.light-art { z-index: -1; }
+.mobile-band, .mobile-glow { display: none; }
+/* Halo, leuchtendes Band und Strahlen starten transparent. Die opacity-Transition macht den Wechsel weich. */
+.light-halo { left: -10.8%; top: -19.2cqw; width: 84.66%; rotate: 9deg; opacity: 0; }
+.lit-band { left: 5.45%; top: 7.2cqw; width: 35.9%; rotate: 1.82deg; opacity: 0; }
+.light-rays { width: 132.1%; opacity: 0; }
+.rays-one { left: -43.4%; top: -37.4cqw; }
+.rays-two { left: -38.4%; top: -26cqw; }
+.light-halo, .lit-band, .light-rays { transition: opacity .18s ease; }
+/* Der Klick setzt is-lit. Diese Regeln machen die Lichtbilder sichtbar, ohne ihre Position zu ändern. */
+.psychology.is-lit .light-halo { opacity: .1; }
+.psychology.is-lit .lit-band { opacity: 1; }
+.psychology.is-lit .light-rays { opacity: .2; }
+.light-toggle { position: absolute; left: 35.4%; top: 1.2cqw; }
+.light-toggle img { width: clamp(3.5rem, 8.93cqw, 8.4375rem); }
+
+.inner-page { max-width: 1512px; min-height: 50vh; margin: auto; padding: clamp(2.5rem, 5.8vw, 5.5rem) var(--gutter); }
+.inner-page h1 { font: 950 clamp(2.2rem, 5.3vw, 5rem)/1.13 var(--display-font); letter-spacing: -.035em; overflow-wrap: anywhere; }
+/* Das Porträt belegt links zwei Rasterzeilen. Titel und Text stehen rechts übereinander. */
+.about-page { display: grid; grid-template-columns: .94fr 1.04fr; grid-template-areas: "portrait title" "portrait copy"; gap: 2rem 3.3%; align-items: start; }
+.about-page h1 { grid-area: title; }
+.about-page h1 span { color: var(--blue); display: block; }
+.portrait { grid-area: portrait; align-self: center; background: radial-gradient(ellipse, #1a00ff, #000 70%); }
+.portrait img { width: 100%; }
+.about-copy { grid-area: copy; border-top: 1px solid var(--pink); padding-top: 2rem; }
+.about-copy p + p { margin-top: 1.5rem; }
+.contact-page { display: grid; grid-template-columns: .9fr 1.05fr; gap: 5%; }
+.contact-intro h2 { border-top: 1px solid var(--pink); margin-top: 3.5rem; padding-top: 2rem; }
+/* Das Formularraster ordnet Beschriftungen und Felder untereinander an. gap bestimmt den Abstand zwischen den Rasterelementen. */
+.contact-form { display: grid; align-content: start; gap: .6rem; }
+.contact-form input, .contact-form textarea { width: 100%; min-width: 0; color: var(--ink); background: var(--background); border: 1px solid var(--blue); padding: .95rem 1rem; border-radius: 4px; margin-bottom: .9rem; }
+.contact-form textarea { min-height: 9rem; resize: vertical; }
+.contact-form ::placeholder { color: var(--pink); opacity: 1; }
+.contact-form button { justify-self: start; border: 0; border-radius: 2rem; background: #1a00ff; color: #fff; padding: 1rem 1.5rem; }
+.legal-page { padding-inline: max(var(--gutter), 7%); }
+.legal-page h2 { margin: 1.65rem 0 .85rem; }
+.legal-page p, .legal-page address { font-style: normal; line-height: 1.38; overflow-wrap: anywhere; }
+.legal-page .last-updated { color: var(--pink); margin-top: 4rem; }
+
+/* Bei einer Fensterbreite bis 760 px ändern sich Navigation und Layout für kleine Bildschirme. */
+@media (max-width: 760px) {
+    .header-inner { height: 4rem; }
+    .home-link img { width: 3.35rem; }
+    .desktop-nav, .desktop-theme { display: none; }
+    .menu-open { display: block; width: 3rem; padding: .35rem; }
+    .mobile-menu {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 6rem 1.5rem 2rem;
+        text-align: center;
+    }
+    .mobile-menu .home-link { display: inline-block; }
+    .menu-close { position: absolute; top: 1rem; right: 1.5rem; font-size: 1.8rem; }
+    .mobile-menu nav { display: grid; width: 10.3rem; margin: 3.5rem auto 4.8rem; }
+    .mobile-menu nav a { padding: 1.9rem 0; }
+    .mobile-menu nav a + a { border-top: 1px solid var(--pink); }
+    .mobile-menu nav [aria-current="page"] { color: #b5aaff; }
+    .mobile-menu .theme-toggle img { width: 4.3rem; }
+
+    /* Die mobilen Proportionen orientieren sich an der Breite der Startseite. */
+    .band-art { height: 115cqw; overflow: clip; }
+    .band-main { width: 120%; left: -20%; top: 29cqw; }
+    .blue-glow { width: 153%; }
+    .glow-one { left: -26%; top: 21cqw; }
+    .glow-two { left: -20%; top: 10cqw; }
+    .hero { min-height: 118cqw; padding: 5cqw 2% 0; }
+    .artist { font-size: 12cqw; text-align: left; white-space: nowrap; }
+    .hero h1 { font-size: 9cqw; line-height: 1.3; margin-top: 5cqw; }
+    .hero-caption { top: 91cqw; font-size: 9cqw; line-height: 1.3; right: 4%; }
+    /* Auf kleinen Bildschirmen bekommt das Kapitel eine Spalte. Die benannten Bereiche bestimmen die Reihenfolge. */
+    .chapter {
+        margin: 0 5%;
+        padding: 2rem 0 1.2rem;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "label" "title" "figure" "tag" "text";
+        grid-template-rows: auto;
+        row-gap: .65rem;
+    }
+    .chapter figure { margin: .5rem 0 1rem; }
+    figcaption { padding-top: .45rem; }
+    .chapter-text, .psychology-copy > p:last-child { font-size: 1rem; }
+    /* Der Text bleibt rechts, während das Armband links bis zur Fußzeile reicht. */
+    .psychology { min-height: 148cqw; padding: 14cqw 5% 4rem 34.5%; }
+    .psychology-copy > * + * { margin-top: 3cqw; }
+    .psychology-copy h2 { font-size: clamp(1.125rem, 5.65cqw, 2.625rem); }
+    .psychology-copy .tagline { margin-top: 1.5cqw; }
+    .psychology-copy > p:last-child { margin-top: 5.5cqw; }
+    .psychology-copy .tagline, .psychology-copy > p:last-child {
+        font-size: clamp(.875rem, 4.2cqw, 1.0625rem);
+    }
+    .light-art { overflow: clip; }
+    .light-toggle { left: auto; top: auto; bottom: 2.3cqw; right: 3%; }
+    .light-toggle img { width: clamp(2.625rem, 13cqw, 5rem); }
+    /* Nur das Bandende unter dem Gehäuse bleibt sichtbar. Der Rest der Ebene würde das Motiv doppeln. */
+    .mobile-band {
+        display: block;
+        width: 147%;
+        left: -3.5%;
+        bottom: -.5cqw;
+        clip-path: polygon(17.4% 99.4%, 20.5% 99.1%, 25% 98.35%, 30.4% 97.3%, 34% 100%, 17.5% 100%);
+    }
+    .mobile-glow { display: block; width: 149%; left: -3.5%; bottom: -7cqw; clip-path: inset(51% 0 0 0); }
+    .light-halo { left: -34%; top: 39%; width: 133%; }
+    .lit-band { left: -5%; top: auto; bottom: -2cqw; width: 57%; rotate: 0deg; }
+    .light-rays { width: 207.2%; }
+    .rays-one { left: -81%; top: 30%; }
+    .rays-two { left: -73%; top: 43%; }
+    .inner-page { padding: 2.5rem 5%; }
+    .about-page { grid-template-columns: 1fr; grid-template-areas: "title" "portrait" "copy"; }
+    .contact-page { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-intro h2 { margin-top: 1.5rem; padding-top: 1.25rem; }
+    .site-footer p { font-size: .75rem; }
+}

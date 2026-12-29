@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Der title steht im Browser-Tab. Die sichtbare Hauptüberschrift im Seiteninhalt steht in h1. -->
+    <title>Contact | After Hours Til Dawn Wristband</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Der Header enthält das Logo, die Navigation und den Schalter für das Farbthema. -->
+    <header class="site-header">
+
+        <div class="header-inner">
+            <a href="index.html" class="home-link" aria-label="Home"><img src="img/xo.png" alt="" width="126" height="94"></a>
+            <!-- Diese Navigation ist für breite Bildschirme. aria-label gibt ihr einen Namen für Screenreader. -->
+            <nav class="desktop-nav" aria-label="Main navigation">
+                <a href="about.html">about</a>
+                <a href="contact.html" aria-current="page">contact</a>
+                <a href="legal.html">legal notice</a>
+            </nav>
+            <!-- Der Schalter benutzt ein Bild als Symbol. aria-pressed gibt an, ob der Dunkelmodus aktiv ist. -->
+            <div class="desktop-theme"><button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"><img src="img/dark-mode.png" alt="" width="152" height="61"></button></div>
+            <!-- Diese Schaltfläche öffnet auf kleinen Bildschirmen das mobile Menü. -->
+            <button type="button" class="menu-open" aria-label="Open menu">
+                <img src="img/menu.svg" alt="">
+            </button>
+        </div>
+
+    </header>
+
+    <dialog id="mobile-menu" class="mobile-menu" aria-label="Main navigation">
+        <button type="button" class="menu-close" aria-label="Close menu">×</button>
+        <a href="index.html" class="home-link" aria-label="Home"><img src="img/xo.png" alt="" width="54" height="41"></a>
+        <nav><a href="about.html">about</a>
+                <a href="contact.html" aria-current="page">contact</a>
+                <a href="legal.html">legal notice</a></nav>
+        <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false"><img src="img/dark-mode.png" alt="" width="152" height="61"></button>
+    </dialog>
+
+    <!-- CSS teilt diesen Bereich auf breiten Bildschirmen in eine Spalte für die Einleitung und eine für das Formular. -->
+    <main class="inner-page contact-page">
+
+        <div class="contact-intro">
+            <h1>You want to see my wristband?</h1>
+            <h2>Contact me!</h2>
+        </div>
+
+        <!-- Jedes label verweist mit for auf die id seines Feldes. So können Browser und Screenreader Beschriftung und Feld zuordnen. -->
+        <form class="contact-form">
+            <label for="name">name *</label>
+            <!-- name benennt den Feldwert. autocomplete erleichtert das Ausfüllen. required markiert ein Pflichtfeld. -->
+            <input id="name" name="name" autocomplete="name" placeholder="your name" required>
+            <label for="email">e-mail-address *</label>
+            <!-- type="email" kennzeichnet die erwartete Eingabe als E-Mail-Adresse und hilft bei der Browser-Validierung. -->
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.de" required>
+            <label for="message">message *</label>
+            <!-- textarea erlaubt mehrere Zeilen. Der placeholder zeigt einen Hinweis, solange das Feld leer ist. -->
+            <textarea id="message" name="message" placeholder="what do you want to tell me?" required></textarea>
+            <p>* mandatory fields</p>
+            <!-- type="submit" lässt den Browser die Pflichtfelder prüfen. JavaScript stoppt danach den Versand. -->
+            <button type="submit">send</button>
+        </form>
+
+    </main>
+
+    <!-- Die Fußzeile steht nach dem Hauptinhalt und enthält projektweite Informationen. -->
+    <footer class="site-footer">
+        <a href="index.html" aria-label="Home"><img src="img/xo.png" alt="" width="126" height="94"></a>
+        <p>2026 student project FHGR HKB</p>
+    </footer>
+
+</body>
+</html>
